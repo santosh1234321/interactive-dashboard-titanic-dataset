@@ -1,0 +1,223 @@
+table Passengers
+
+	/// Passengers in the current filter.
+	measure 'Total Passengers' = COUNTROWS(Passengers)
+		formatString: #,0
+
+	/// Passengers who survived.
+	measure Survivors = SUM(Passengers[Survived])
+		formatString: #,0
+
+	/// Survivors as a share of passengers.
+	measure 'Survival Rate' = DIVIDE([Survivors], [Total Passengers])
+		formatString: 0.0%
+
+	/// Blank when the filter excludes women.
+	measure 'Female Survival Rate' = CALCULATE([Survival Rate], KEEPFILTERS(Passengers[Sex] = "Female"))
+		formatString: 0.0%
+
+	/// Blank when the filter excludes men.
+	measure 'Male Survival Rate' = CALCULATE([Survival Rate], KEEPFILTERS(Passengers[Sex] = "Male"))
+		formatString: 0.0%
+
+	/// Percentage points above or below all passengers.
+	measure 'Points vs Overall' = IF([Total Passengers] > 0, ([Survival Rate] - CALCULATE([Survival Rate], ALL(Passengers))) * 100)
+		formatString: +0.0;-0.0;0.0
+
+	/// Hidden for groups under 15 passengers, where a rate is unreliable.
+	measure 'Survival Rate (15+)' = IF([Total Passengers] >= 15, [Survival Rate])
+		formatString: 0.0%
+
+	/// Leaves out the two passengers with no port.
+	measure 'Passengers with Known Port' = CALCULATE([Total Passengers], KEEPFILTERS(Passengers[Port] <> "Unknown"))
+		formatString: #,0
+
+	/// Ignores missing ages; estimates are not used.
+	measure 'Average Recorded Age' = AVERAGE(Passengers[Age])
+		formatString: 0.0
+
+	/// Ticket fare divided by people on the ticket.
+	measure 'Median Fare per Person' = MEDIAN(Passengers[FarePerPerson])
+		formatString: 0.00
+
+	column PassengerId
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: PassengerId
+
+	column Survived
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survived
+
+	column Pclass
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pclass
+
+	column Name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Name
+
+	column Sex
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column Age
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Age
+
+	column SibSp
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: SibSp
+
+	column Parch
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Parch
+
+	column Ticket
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticket
+
+	column Fare
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Fare
+
+	column SurvivalStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SurvivalStatus
+
+	column PassengerClass
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PassengerClass
+
+	column Port
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Port
+
+	column Deck
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Deck
+
+	column CabinRecorded
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CabinRecorded
+
+	column Title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Title
+
+	column AgeStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeStatus
+
+	column AgeEstimated
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: AgeEstimated
+
+	column AgeGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		sortByColumn: AgeGroupSort
+
+	column AgeGroupSort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AgeGroupSort
+
+	column FamilySize
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: FamilySize
+
+	column FamilyType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FamilyType
+		sortByColumn: FamilyTypeSort
+
+	column FamilyTypeSort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: FamilyTypeSort
+
+	column TicketSize
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: TicketSize
+
+	column FarePerPerson
+		dataType: double
+		summarizeBy: none
+		sourceColumn: FarePerPerson
+
+	column FareBand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FareBand
+		sortByColumn: FareBandSort
+
+	column FareBandSort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: FareBandSort
+
+	partition Passengers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\passengers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+						{"PassengerId", Int64.Type},
+						{"Survived", Int64.Type},
+						{"Pclass", Int64.Type},
+						{"Name", type text},
+						{"Sex", type text},
+						{"Age", type number},
+						{"SibSp", Int64.Type},
+						{"Parch", Int64.Type},
+						{"Ticket", type text},
+						{"Fare", type number},
+						{"SurvivalStatus", type text},
+						{"PassengerClass", type text},
+						{"Port", type text},
+						{"Deck", type text},
+						{"CabinRecorded", type text},
+						{"Title", type text},
+						{"AgeStatus", type text},
+						{"AgeEstimated", type number},
+						{"AgeGroup", type text},
+						{"AgeGroupSort", Int64.Type},
+						{"FamilySize", Int64.Type},
+						{"FamilyType", type text},
+						{"FamilyTypeSort", Int64.Type},
+						{"TicketSize", Int64.Type},
+						{"FarePerPerson", type number},
+						{"FareBand", type text},
+						{"FareBandSort", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

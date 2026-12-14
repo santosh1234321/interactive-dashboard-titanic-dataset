@@ -1,0 +1,1 @@
+expression DataFolder = "C:\Projects\titanic\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

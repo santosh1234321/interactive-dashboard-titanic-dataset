@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "detail",
+  "displayName": "Passenger Details",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "drill_PassengerClass",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "PassengerClass"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_Sex",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "Sex"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_AgeGroup",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "AgeGroup"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_FamilyType",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "FamilyType"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_Port",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "Port"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "passenger_drillthrough",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "param_PassengerClass",
+        "boundFilter": "drill_PassengerClass",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "PassengerClass"
+          }
+        }
+      },
+      {
+        "name": "param_Sex",
+        "boundFilter": "drill_Sex",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "Sex"
+          }
+        }
+      },
+      {
+        "name": "param_AgeGroup",
+        "boundFilter": "drill_AgeGroup",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "AgeGroup"
+          }
+        }
+      },
+      {
+        "name": "param_FamilyType",
+        "boundFilter": "drill_FamilyType",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "FamilyType"
+          }
+        }
+      },
+      {
+        "name": "param_Port",
+        "boundFilter": "drill_Port",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Passengers"
+              }
+            },
+            "Property": "Port"
+          }
+        }
+      }
+    ]
+  }
+}
