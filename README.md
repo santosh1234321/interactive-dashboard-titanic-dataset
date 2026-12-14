@@ -4,6 +4,22 @@ Which passenger groups were more likely to survive the Titanic, and how far can 
 
 **Tools:** Python (pandas, NumPy, Matplotlib, Seaborn), SQL (SQLite), Power BI (Power Query, DAX)
 
+## Why this project
+
+The Titanic sank in April 1912 and about 1,500 of the roughly 2,200 people aboard died. The disaster led to the first International Convention for the Safety of Life at Sea (SOLAS) in 1914, which addressed lifeboat places and radio watches.
+
+Survival was not evenly spread. This project uses descriptive statistical analysis to measure who survived, how sex, class, age and family size combine, and which patterns still hold when like is compared with like.
+
+The history is the case study. The same skills apply to everyday analyst work:
+
+| On this data | In a business setting |
+|---|---|
+| Survival rate split by class and sex | KPIs broken down by customer segment |
+| Fare effect shrinking once class is held fixed | Checking confounders before recommending action |
+| Missing ages flagged instead of blindly filled | Data quality checks before reporting |
+| Rates hidden for very small groups | Not acting on thin evidence |
+| Dashboard with filters and drill-down | Letting stakeholders explore for themselves |
+
 ## Key findings
 
 - **38%** of 891 passengers survived: **74%** of women and **19%** of men.
